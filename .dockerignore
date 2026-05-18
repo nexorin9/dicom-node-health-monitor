@@ -1,0 +1,39 @@
+# Node modules
+node_modules
+npm-debug.log
+
+# Build outputs
+dist
+build
+
+# Logs and data
+logs
+data
+*.log
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+tests
+coverage
+*.test.ts
+
+# Git
+.git
+.gitignore
+
+# Environment
+.env
+.env.example
+
+# Documentation
+*.md
+!README.md

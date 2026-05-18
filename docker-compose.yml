@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  dicom-monitor:
+    image: dicom-node-health-monitor:latest
+    container_name: dicom-monitor
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"  # HTTP 服务端口（metrics/health）
+    volumes:
+      # 配置文件卷挂载
+      - ./config:/app/config:ro
+      # 日志目录（需要写权限）
+      - ./logs:/app/logs
+      # 数据目录
+      - ./data:/app/data
+    environment:
+      # 配置路径
+      - DICOM_CONFIG_PATH=/app/config/nodes.json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "dist/index.js", "--health-check"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+# 健康检查命令（仅用于本地验证）
+# docker exec dicom-monitor curl -s http://localhost:8080/health
+
+# 停止命令
+# docker-compose down
+
+# 查看日志
+# docker-compose logs -f

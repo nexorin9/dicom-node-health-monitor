@@ -1,0 +1,28 @@
+declare module 'dcmjs' {
+  export const DicomDict: any;
+  export const DicomMetaDictionary: any;
+  export const DicomMessage: any;
+  export const Part10Writer: any;
+  export const ReadBufferStream: any;
+  export const WriteBufferStream: any;
+  export const NaturalizedDicom: any;
+  export const Sutters: any;
+  export const ByteStream: any;
+  export const BitStream: any;
+  export const DicomCoordination: any;
+  export const Normalizer: any;
+  export const MinType: any;
+  export const ValueRepresentation: any;
+  export const codeNames: any;
+  export const getUIDs: any;
+  export const implementationClassUID: any;
+  export const implementationVersionName: any;
+  export const notNullorUndefined: any;
+  export const notEmpty: any;
+  export const success: any;
+  export const readDicom: any;
+  export const parsePart10: any;
+  export const writeFile: any;
+  export const writeAsync: any;
+  export const generateUid: any;
+}

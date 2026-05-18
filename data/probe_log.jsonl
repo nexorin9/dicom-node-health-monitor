@@ -1,0 +1,7 @@
+{"nodeId":"MR_A","timestamp":1779132677278,"success":true,"latencyMs":69,"simulated":true}
+{"nodeId":"MR_B","timestamp":1779132677278,"success":true,"latencyMs":79,"simulated":true}
+{"nodeId":"CT_A","timestamp":1779132677278,"success":true,"latencyMs":93,"simulated":true}
+{"nodeId":"PACS_SERVER","timestamp":1779132677278,"success":true,"latencyMs":123,"simulated":true}
+{"nodeId":"DR_A","timestamp":1779132677278,"success":true,"latencyMs":169,"simulated":true}
+{"nodeId":"CT_B","timestamp":1779132677278,"success":false,"latencyMs":186,"simulated":true,"errorMessage":"Association aborted"}
+{"nodeId":"DR_B","timestamp":1779132677278,"success":false,"latencyMs":188,"simulated":true,"errorMessage":"Network path error"}

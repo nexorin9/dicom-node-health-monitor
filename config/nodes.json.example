@@ -1,0 +1,127 @@
+{
+  "$schema": "./dicom-config-schema.json",
+  "nodes": [
+    {
+      "id": "CT_A",
+      "name": "CT机 A（放射科）",
+      "aeTitle": "CT_SCANNER_A",
+      "hostname": "192.168.1.101",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "放射科",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "CT_B",
+      "name": "CT机 B（急诊）",
+      "aeTitle": "CT_SCANNER_B",
+      "hostname": "192.168.1.102",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "FLUCTUATING",
+      "group": "放射科",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "MR_A",
+      "name": "MR机 A（影像科）",
+      "aeTitle": "MR_SCANNER_A",
+      "hostname": "192.168.1.103",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "影像科",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "MR_B",
+      "name": "MR机 B（研究）",
+      "aeTitle": "MR_SCANNER_B",
+      "hostname": "192.168.1.104",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "FLUCTUATING",
+      "group": "影像科",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "DR_A",
+      "name": "DR设备 A（体检）",
+      "aeTitle": "DR_DEVICE_A",
+      "hostname": "192.168.1.105",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "体检科",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "DR_B",
+      "name": "DR设备 B（ICU）",
+      "aeTitle": "DR_DEVICE_B",
+      "hostname": "192.168.1.106",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "DOWN",
+      "group": "ICU",
+      "dependencies": ["PACS_SERVER"]
+    },
+    {
+      "id": "PACS_SERVER",
+      "name": "PACS 存储服务器",
+      "aeTitle": "PACS_SERVER",
+      "hostname": "192.168.1.200",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "PACS"
+    }
+  ],
+  "probeConfig": {
+    "timeout": 5000,
+    "retries": 3,
+    "backoffMs": 5000
+  },
+  "alertConfig": {
+    "downDurationThresholdMs": 15000,
+    "suppressionWindowMs": 30000,
+    "consecutiveFailureThreshold": 3,
+    "consecutiveSuccessThreshold": 3,
+    "groupAlertRules": [
+      {
+        "groupName": "放射科",
+        "threshold": 0.5,
+        "level": "CRITICAL",
+        "enabled": true
+      },
+      {
+        "groupName": "影像科",
+        "threshold": 0.5,
+        "level": "WARNING",
+        "enabled": true
+      },
+      {
+        "groupName": "ICU",
+        "threshold": 0.3,
+        "level": "CRITICAL",
+        "enabled": true
+      }
+    ],
+    "escalationRules": [
+      {
+        "alertLevel": "CRITICAL",
+        "timeoutMinutes": 15,
+        "escalateTo": "护士长",
+        "messageTemplate": "紧急：{nodeName} 设备告警超时未处理，请及时关注"
+      },
+      {
+        "alertLevel": "WARNING",
+        "timeoutMinutes": 30,
+        "escalateTo": "科主任",
+        "messageTemplate": "提醒：{nodeName} 设备告警超时未处理"
+      }
+    ]
+  },
+  "outputDir": "./data/reports"
+}

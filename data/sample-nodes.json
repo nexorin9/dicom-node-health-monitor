@@ -1,0 +1,77 @@
+{
+  "$schema": "./dicom-config-schema.json",
+  "nodes": [
+    {
+      "id": "CT_A",
+      "name": "CT扫描仪A（门诊）",
+      "aeTitle": "CT_SCANNER_A",
+      "hostname": "192.168.1.101",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "放射科"
+    },
+    {
+      "id": "CT_B",
+      "name": "CT扫描仪B（急诊）",
+      "aeTitle": "CT_SCANNER_B",
+      "hostname": "192.168.1.102",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "FLUCTUATING",
+      "group": "放射科"
+    },
+    {
+      "id": "MR_A",
+      "name": "磁共振A（影像科）",
+      "aeTitle": "MR_SCANNER_A",
+      "hostname": "192.168.1.103",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "影像科"
+    },
+    {
+      "id": "MR_B",
+      "name": "磁共振B（研究）",
+      "aeTitle": "MR_SCANNER_B",
+      "hostname": "192.168.1.104",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "FLUCTUATING",
+      "group": "影像科"
+    },
+    {
+      "id": "DR_A",
+      "name": "DR设备A（体检）",
+      "aeTitle": "DR_DEVICE_A",
+      "hostname": "192.168.1.105",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "NORMAL",
+      "group": "体检科"
+    },
+    {
+      "id": "DR_B",
+      "name": "DR设备B（ICU）",
+      "aeTitle": "DR_DEVICE_B",
+      "hostname": "192.168.1.106",
+      "port": 11112,
+      "probeIntervalMs": 30000,
+      "simulateMode": "FLUCTUATING",
+      "group": "ICU"
+    }
+  ],
+  "probeConfig": {
+    "timeout": 5000,
+    "retries": 3,
+    "backoffMs": 5000
+  },
+  "alertConfig": {
+    "downDurationThresholdMs": 15000,
+    "suppressionWindowMs": 30000,
+    "consecutiveFailureThreshold": 3,
+    "consecutiveSuccessThreshold": 3
+  },
+  "outputDir": "./data/reports"
+}
